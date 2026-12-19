@@ -1,69 +1,161 @@
-# My Collection – Places in Chittagong
+# My Collection: Places in Chittagong
 
-**Course:** CSE-2340 Software Development 1  
-**Student name:** Salsabil Rahaman  
-**Student ID:** C253226  
-**Topic:** Places in Chittagong
+A responsive React web application that showcases popular places in Chittagong, Bangladesh. Users can browse the collection, search by name, and open a details page for each place.
 
-## About the project
+The project demonstrates React components, props, state management, React Router, dynamic rendering, and basic user interaction.
 
-My Collection is a small React website about interesting places in Chittagong. Visitors can see a collection of places, search by name, category or area, and open a separate details page for each place.
+**GitHub Repository:** [My Collection: Places in Chittagong](https://github.com/salsabeee/my-collection-chittagong)
 
-## How to run
+---
 
-You need Node.js 22 or higher.
+## Features
+
+- **Home page:** A short introduction to the collection with a link to explore it.
+- **Explore places:** Browse 8 popular places in Chittagong, shown as reusable cards.
+- **Search:** Filter the collection by place name.
+- **Place details:** A separate page with detailed information about each place.
+- **About page:** Information about the project and its author.
+- **404 page:** A custom Not Found page for invalid routes.
+- **Responsive design:** A clean layout that adapts to different screen sizes.
+
+---
+
+## Places in the Collection
+
+1. Patenga Sea Beach
+2. Foy's Lake
+3. DC Hill
+4. CRB
+5. Batali Hill
+6. Chittagong War Cemetery
+7. Ethnological Museum
+8. Karnaphuli River
+
+---
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React | Building the user interface |
+| Vite | Development environment and build tool |
+| React Router DOM | Page navigation |
+| JavaScript (ES6) | Application logic |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive layout (no CSS framework) |
+| Git & GitHub | Version control and project hosting |
+
+---
+
+## Project Structure
+
+```text
+my-collection-chittagong/
+├── src/
+│   ├── components/
+│   │   ├── ItemCard.jsx
+│   │   └── Layout.jsx
+│   ├── data/
+│   │   └── items.js
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Items.jsx
+│   │   ├── ItemDetails.jsx
+│   │   ├── About.jsx
+│   │   └── NotFound.jsx
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
+
+---
+
+## How the Code Is Organized
+
+| File | Responsibility |
+|---|---|
+| `main.jsx` | Entry point; renders the `App` component into the HTML document. |
+| `App.jsx` | Sets up React Router and defines the application routes. |
+| `components/Layout.jsx` | Shared layout used across all pages. |
+| `components/ItemCard.jsx` | Reusable card that receives a place's data through props. |
+| `data/items.js` | Stores the data for all places, including names, descriptions, and images. |
+| `pages/Home.jsx` | Home page with an introduction and a link to the collection. |
+| `pages/Items.jsx` | Lists all places and filters them using search text stored with `useState`. |
+| `pages/ItemDetails.jsx` | Uses `useParams()` to find and display the selected place. |
+| `pages/About.jsx` | Project and author information. |
+| `pages/NotFound.jsx` | Shown when a user visits an invalid route. |
+| `index.css` | Styles for layout, colors, spacing, typography, and responsiveness. |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- A code editor (VS Code recommended)
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/salsabeee/my-collection-chittagong.git
+```
+
+2. Go to the project folder:
+
+```bash
+cd my-collection-chittagong
+```
+
+3. Install dependencies:
 
 ```bash
 npm install
-npm install react-router-dom
+```
+
+4. Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open the local address shown in the terminal (usually `http://localhost:5173`).
+5. Open the local URL shown in the terminal, usually `http://localhost:5173/`.
 
-To create a production build:
+---
 
-```bash
-npm run build
-```
+## What I Learned
 
-## Pages
+- Creating reusable React components and passing data through props.
+- Rendering lists with the `.map()` method.
+- Managing user input with `useState` to build a search feature.
+- Implementing page navigation with React Router and reading URL parameters with `useParams()`.
+- Organizing a React project into components, pages, and data files.
+- Styling a responsive interface with plain CSS.
+- Using Git and GitHub to manage and publish a project.
 
-- `/` – Home page and the total number of places in the collection.
-- `/items` – Searchable list of places.
-- `/items/:id` – Details of one place.
-- `/about` – Student and project information.
-- Any unknown address – 404 page with a link home.
+The most challenging parts were implementing the search functionality and connecting each place's details page to React Router.
 
-## Main React requirements used
+---
 
-- `NavLink` for navigation and active-page styling.
-- `ItemCard` component receives an item through props.
-- `.map()` and a unique `key` to display the cards.
-- `useState` to store the search text.
-- `filter()` to search the collection as the user types.
-- A count line showing how many results are visible.
-- `useParams` to read the item ID from the URL.
-- A not-found message for an invalid item ID.
-- Responsive CSS for narrow screens.
+## Image Sources
 
-## What was hardest
+The place photographs are hosted on Wikimedia Commons and loaded through online URLs, so an internet connection is required to display them. Please check the licensing information on the respective Wikimedia Commons file pages before reusing any image.
 
-[Write one honest sentence about the part that was hardest for you.]
+---
 
-## Notes
+## Author
 
-The collection data is stored locally in `src/data/items.js`. The project does not use an API, login system, database, CSS framework or component library. Place descriptions and images are included as sample project content; review them and make any changes you want before submission.
+**Salsabil Rahaman**
 
+Department of Computer Science and Engineering  
+International Islamic University Chittagong (IIUC)
 
-## Photo sources and credits
-
-The place photos are linked to Wikimedia Commons file pages using Special:FilePath. They load from the internet, so an internet connection is needed. Please keep these source links and review each file's license/attribution details before publishing or redistributing the project.
-
-- Patenga Sea Beach: https://commons.wikimedia.org/wiki/File:Patenga_sea_beach,Chittagong.jpg
-- Foy's Lake: https://commons.wikimedia.org/wiki/File:Foy's_Lake_Chittagong.JPG
-- CRB / DC Hill image: https://commons.wikimedia.org/wiki/Category:DC_Hill,_Chattagram
-- Batali Hill: https://commons.wikimedia.org/wiki/Category:Batali_Hill
-- Chittagong War Cemetery: https://commons.wikimedia.org/wiki/File:Chittagong_War_Cemetery,_Chattogram,_Bangladesh.jpg
-- Ethnological Museum: https://commons.wikimedia.org/wiki/File:Ethnological_Museum_of_Chittagong.JPG
-- Karnaphuli River: https://commons.wikimedia.org/wiki/File:Karnaphuli_River.jpg
+*Made with curiosity and a little love for my city.*
